@@ -1,0 +1,36 @@
+﻿Table;Champ;Type;Visibilité;Définition
+Calendrier;Date;dateTime;Visible;Clé quotidienne
+Calendrier;Exercice;int64;Visible;Année civile
+Calendrier;Trimestre;string;Visible;Trimestre civil
+Calendrier;MoisNo;int64;Masqué;Ordre calendaire du mois
+Calendrier;Mois;string;Visible;Nom du mois
+Calendrier;Periode;string;Visible;Mois au format AAAA-MM
+Calendrier;Semestre;string;Visible;S1 ou S2
+Entite;Groupe;string;Visible;Atelier
+Categorie;Famille;string;Visible;Produit
+Levier;Valeur;int64;Visible;Réduction (%)
+Hypothese;Valeur;int64;Visible;Frais du pilote (€)
+Operations;DateMois;dateTime;Masqué;Mois civil, date de rattachement
+Operations;ID;int64;Visible;Identifiant unique après dédoublonnage
+Operations;Groupe;string;Masqué;Atelier · Forge, Presse, Usinage, Finition
+Operations;Famille;string;Masqué;Produit · Brides, Roulements, Axes
+Operations;Alertes;int64;Masqué;Cycles hors tolérance sur les 200 derniers contrôles machine
+Operations;Anciennete;int64;Masqué;Âge machine en années
+Operations;Complexite;int64;Masqué;Niveau de difficulté de 1 à 5
+Operations;PrixIndice;int64;Masqué;Indice matière base 100
+Operations;Cible;int64;Masqué;Dépassement du coût standard de plus de 8 %, 1 si oui, 0 sinon
+Operations;Unites;int64;Masqué;Pièces conformes
+Operations;Standard;int64;Masqué;Coût de référence au volume réalisé en €
+Operations;Prix;int64;Masqué;Écart sur le prix matière en €
+Operations;Rendement;int64;Masqué;Écart de consommation matière en €
+Operations;MainOeuvre;int64;Masqué;Écart global de main-d’œuvre en €
+Operations;Reel;int64;Masqué;Coût de fabrication en €
+Operations;Reprise;int64;Masqué;Part positive de l’écart matière par lot en €
+Revue;ID;int64;Masqué;Clé de la ligne de test
+Revue;DateMois;dateTime;Masqué;Mois du test
+Revue;Groupe;string;Masqué;Atelier
+Revue;Famille;string;Masqué;Produit
+Revue;Incident;int64;Masqué;Résultat constaté pour la cible
+Revue;Methode;string;Visible;Algorithme comparé
+Revue;Note;double;Masqué;Probabilité estimée avant observation
+Revue;Objet;string;Masqué;Cible principale ou paiement

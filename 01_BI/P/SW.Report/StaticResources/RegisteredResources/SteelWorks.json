@@ -1,0 +1,17 @@
+{
+  "name": "SteelWorks",
+  "dataColors": [
+    "#B43D10",
+    "#0D7884",
+    "#232725",
+    "#8A5E96",
+    "#67A47C",
+    "#ADB8CB"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#232725",
+  "tableAccent": "#B43D10",
+  "good": "#0B6C52",
+  "bad": "#B34330",
+  "neutral": "#B47423"
+}

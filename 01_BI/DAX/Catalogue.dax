@@ -1,0 +1,195 @@
+// Aissatou Diallo / SteelWorks
+// Operations / 01 Activité — Rapport pondéré. Différence entre coût réel et coût standard / Coût de référence au volume réalisé en €.
+Surcoût =
+DIVIDE(SUM('Operations'[Reel])-SUM('Operations'[Standard]),SUM('Operations'[Standard]))
+
+// Operations / 01 Activité — Coût de fabrication en €
+Coût réel =
+SUM('Operations'[Reel])
+
+// Operations / 01 Activité — Différence entre coût réel et coût standard
+Écart total =
+SUM('Operations'[Reel])-SUM('Operations'[Standard])
+
+// Operations / 01 Activité — Rapport pondéré. Dépassement du coût standard de plus de 8 %, 1 si oui, 0 sinon / Effectif de la cellule mensuelle.
+Lots au-delà de 8 % =
+DIVIDE(SUM('Operations'[Cible]),COUNTROWS('Operations'))
+
+// Operations / 01 Activité — Écart sur le prix matière en €
+Prix matière =
+SUM('Operations'[Prix])
+
+// Operations / 01 Activité — Écart de consommation matière en €
+Rendement matière =
+SUM('Operations'[Rendement])
+
+// Operations / 01 Activité — Écart global de main-d’œuvre en €
+Main-d’œuvre =
+SUM('Operations'[MainOeuvre])
+
+// Operations / 01 Activité — Rapport pondéré. Coût de fabrication en € / Pièces conformes.
+Coût unitaire =
+DIVIDE(SUM('Operations'[Reel]),SUM('Operations'[Unites]))
+
+// Operations / 02 Périmètre — Effectif du périmètre visible.
+Volume étudié =
+COUNTROWS('Operations')
+
+// Operations / 02 Périmètre — Dépassement du coût standard de plus de 8 %.
+Cas observés =
+SUM('Operations'[Cible])
+
+// Operations / 02 Périmètre — Cycles hors tolérance sur les 200 derniers contrôles machine.
+Fréquence des alertes =
+DIVIDE(SUM('Operations'[Alertes]),200*[Volume étudié])
+
+// Operations / 02 Périmètre — Part du sous-groupe parmi les groupes visibles.
+Part de volume =
+DIVIDE([Volume étudié],CALCULATE([Volume étudié],ALLSELECTED('Entite'[Groupe])))
+
+// Operations / 02 Périmètre — Uniquement pour une observation isolée.
+Statut de la ligne =
+IF(HASONEVALUE('Operations'[ID]),IF([Cas observés]=1,"Cas constaté","Sans incident"))
+
+// Operations / 03 Évolution — Même période un an plus tôt. Vide sans année unique ou sans historique.
+Référence N-1 =
+IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([Surcoût],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Operations / 03 Évolution — Variation du ratio principal en points.
+Évolution en points =
+IF(NOT ISBLANK([Référence N-1]) && NOT ISBLANK([Surcoût]),100*([Surcoût]-[Référence N-1]))
+
+// Operations / 03 Évolution — Ratio recalculé depuis janvier sur les totaux.
+Cumul annuel =
+IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([Surcoût],'Calendrier'[Date]))
+
+// Operations / 03 Évolution — Ratio pondéré sur les douze derniers mois complets.
+Sur douze mois =
+VAR FinMois = MAX('Calendrier'[Date]) RETURN IF(FinMois>=DATE(2022,12,31),CALCULATE([Surcoût],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinMois,-12,MONTH)))
+
+// Operations / 03 Évolution — Chaque mois observé pèse le même poids.
+Moyenne des mois =
+AVERAGEX(VALUES('Calendrier'[Periode]),[Surcoût])
+
+// Operations / 03 Évolution — Les groupes à examiner en premier ont un rang proche de 1.
+Rang de priorité =
+IF(ISINSCOPE('Entite'[Groupe]),RANKX(ALLSELECTED('Entite'[Groupe]),[Surcoût], , DESC,DENSE))
+
+// Operations / 04 Simulation — Réduction (%). Valeur de repli si aucun choix unique.
+Valeur A =
+SELECTEDVALUE('Levier'[Valeur],20)
+
+// Operations / 04 Simulation — Frais du pilote (€). Valeur de repli si aucun choix unique.
+Valeur B =
+SELECTEDVALUE('Hypothese'[Valeur],10000)
+
+// Operations / 04 Simulation — Écarts matière positifs cumulés au niveau des lots.
+Rendement défavorable =
+SUM('Operations'[Reprise])
+
+// Operations / 04 Simulation — Application de la réduction aux seuls écarts matière défavorables.
+Gain avant frais =
+[Rendement défavorable]*[Valeur A]*0.01
+
+// Operations / 04 Simulation — Montant récupérable après frais fixes du pilote, comptés une seule fois.
+Gain du pilote =
+IF([Volume étudié]>0,[Gain avant frais]-[Valeur B])
+
+// Operations / 04 Simulation — Coût de fabrication après action et frais.
+Nouveau coût =
+[Coût réel]-[Gain du pilote]
+
+// Operations / 04 Simulation — Part des écarts défavorables nécessaire pour couvrir les frais.
+Seuil de réduction =
+DIVIDE([Valeur B],[Rendement défavorable])
+
+// Operations / 04 Simulation — La réconciliation des trois effets donne zéro.
+Solde des écarts =
+[Écart total]-[Prix matière]-[Rendement matière]-[Main-d’œuvre]
+
+// Revue / 05 Revue — Effectif de la méthode en 2025.
+Population notée =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),COUNTROWS('Revue'))
+
+// Revue / 05 Revue — Cas observés dans cet échantillon.
+Cas positifs =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),SUM('Revue'[Incident]))
+
+// Revue / 05 Revue — Le plafond reste limité aux observations visibles.
+Taille de file =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),IF([Population notée]>0,MIN(260,[Population notée])))
+
+// Revue / 05 Revue — Tri local par probabilité décroissante puis ID croissant après filtrage.
+Cas trouvés =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),VAR NbPlaces = [Taille de file] RETURN IF(NbPlaces>0,SUMX(TOPN(NbPlaces,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident])))
+
+// Revue / 05 Revue — Rapport entre détections et contrôles.
+Précision =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Taille de file]))
+
+// Revue / 05 Revue — Proportion de tous les cas réels détectés.
+Rappel =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Cas positifs]))
+
+// Revue / 05 Revue — Contrôles qui ne révèlent aucun cas.
+Fausses alertes =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),[Taille de file]-[Cas trouvés])
+
+// Revue / 05 Revue — Erreur quadratique moyenne de probabilité. Une valeur basse est préférable.
+Brier =
+IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),AVERAGEX('Revue',POWER('Revue'[Note]-'Revue'[Incident],2)))
+
+// Revue / 05 Revue — Méthode retenue sur la précision moyenne de validation. Logistique.
+Population retenue =
+CALCULATE([Population notée],'Revue'[Methode]="Logistique",'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Méthode retenue sur la précision moyenne de validation. Logistique.
+Détections retenues =
+CALCULATE([Cas trouvés],'Revue'[Methode]="Logistique",'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Méthode retenue sur la précision moyenne de validation. Logistique.
+Précision du modèle =
+CALCULATE([Précision],'Revue'[Methode]="Logistique",'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Méthode retenue sur la précision moyenne de validation. Logistique.
+Rappel du modèle =
+CALCULATE([Rappel],'Revue'[Methode]="Logistique",'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Méthode retenue sur la précision moyenne de validation. Logistique.
+Taille retenue =
+CALCULATE([Taille de file],'Revue'[Methode]="Logistique",'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Population notée.
+Effectif test =
+CALCULATE([Population notée],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Taille de file.
+Revues =
+CALCULATE([Taille de file],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Cas trouvés.
+Détectés =
+CALCULATE([Cas trouvés],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Brier.
+Erreur Brier =
+CALCULATE([Brier],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Précision.
+Précision par méthode =
+CALCULATE([Précision],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Comparaison des méthodes sur la cible principale. Rappel.
+Rappel par méthode =
+CALCULATE([Rappel],'Revue'[Objet]="Principal")
+
+// Revue / 05 Revue — Sélection indépendante de 22 observations au maximum par mois, reclassées dans le périmètre.
+Détections mensuelles =
+IF(HASONEVALUE('Revue'[Methode]),
+   CALCULATE(SUMX(VALUES('Calendrier'[Periode]),
+       CALCULATE(SUMX(TOPN(22,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident]))
+   ),'Revue'[Objet]="Principal"))
+
+// Revue / 05 Revue — Détections mensuelles de la méthode choisie sur la validation.
+Revue mensuelle retenue =
+CALCULATE([Détections mensuelles],'Revue'[Methode]="Logistique")

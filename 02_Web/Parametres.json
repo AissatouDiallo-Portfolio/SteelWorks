@@ -1,0 +1,79 @@
+{
+  "i": 2,
+  "name": "SteelWorks",
+  "sector": "Contrôle de gestion industriel",
+  "domain": "Coûts de production",
+  "question": "D’où vient le surcoût de fabrication ?",
+  "group": "Atelier",
+  "groups": [
+    "Forge",
+    "Presse",
+    "Usinage",
+    "Finition"
+  ],
+  "family": "Produit",
+  "families": [
+    "Brides",
+    "Roulements",
+    "Axes"
+  ],
+  "kpi": [
+    [
+      "Surcoût",
+      "Reel-Standard",
+      "Standard",
+      "%"
+    ],
+    [
+      "Coût réel",
+      "Reel",
+      "",
+      "€"
+    ],
+    [
+      "Écart total",
+      "Reel-Standard",
+      "",
+      "€"
+    ],
+    [
+      "Lots au-delà de 8 %",
+      "Cible",
+      "Nombre",
+      "%"
+    ]
+  ],
+  "headers": [
+    "Écarts de fabrication",
+    "Plan de réduction",
+    "Lots à surveiller",
+    "Journal des lots"
+  ],
+  "colors": [
+    "#232725",
+    "#B43D10",
+    "#FFAD43",
+    "#F5F3EA"
+  ],
+  "cible": "Dépassement du coût standard de plus de 8 %",
+  "finding": "L’atelier Usinage dépasse son coût standard de 6,2 %. Le seul écart de rendement matière atteint 240,5 k€.",
+  "title": "gain net potentiel",
+  "inputs": [
+    "Écart réduit (%)",
+    "Coût du pilote (€)"
+  ],
+  "ranges": [
+    [
+      0,
+      60,
+      1,
+      20
+    ],
+    [
+      0,
+      50000,
+      1000,
+      10000
+    ]
+  ]
+}

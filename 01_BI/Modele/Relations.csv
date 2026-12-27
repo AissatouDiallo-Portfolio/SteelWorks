@@ -1,0 +1,7 @@
+﻿Origine du filtre;Détail filtré;Cardinalité;Statut;Propagation
+Calendrier.Date;Operations.DateMois;one → many;Active;oneDirection
+Entite.Groupe;Operations.Groupe;one → many;Active;oneDirection
+Categorie.Famille;Operations.Famille;one → many;Active;oneDirection
+Calendrier.Date;Revue.DateMois;one → many;Active;oneDirection
+Entite.Groupe;Revue.Groupe;one → many;Active;oneDirection
+Categorie.Famille;Revue.Famille;one → many;Active;oneDirection

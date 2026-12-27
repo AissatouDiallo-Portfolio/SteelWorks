@@ -1,0 +1,19 @@
+Aissatou Diallo / SteelWorks / Archive des contrôles V2
+
+SteelWorks
+10368 observations acceptées, 32 rejets.
+       Jeu     Modele Cible  Population  Positifs  Examines  Detectes  Precision  Rappel     AP    AUC  Brier  Retenu
+Validation Logistique Cible        1944       445       195       175     0.8974  0.3933 0.8107 0.9239 0.0884       1
+      Test Logistique Cible        2592       466       260       219     0.8423  0.4700 0.7946 0.9357 0.0736       1
+Validation   Gradient Cible        1944       445       195       176     0.9026  0.3955 0.7969 0.9181 0.0918       0
+      Test   Gradient Cible        2592       466       260       215     0.8269  0.4614 0.7727 0.9287 0.0774       0
+Validation   Neurones Cible        1944       445       195       177     0.9077  0.3978 0.8000 0.9175 0.0925       0
+      Test   Neurones Cible        2592       466       260       218     0.8385  0.4678 0.7889 0.9324 0.0745       0
+Collecte de 48 lots, nettoyage, scores, évaluations et agrégats reproduits.
+Rejet, doublon contradictoire et huit contrôles SQL conformes.
+Cible AP 0.78892 écart maximal 4.996974029003454e-09
+Scénario de référence, valeur brute 101568.40000000001
+Concordance du scénario SQL avec le résultat enregistré du classeur.
+Contrôles terminés.
+
+240 scénarios SQL concordants avec le détail, quatre cas invalides sans résultat.

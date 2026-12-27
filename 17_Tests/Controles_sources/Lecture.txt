@@ -1,0 +1,5 @@
+Aissatou Diallo / SteelWorks / Archive des contrôles V2
+
+Aissatou_Diallo_SW.pbip 7 tables, 6 relations, 48 mesures, 4 rôles.
+7 pages, 126 objets, 5 signets, 134 références visuelles examinées.
+Structure hors Desktop uniquement. Aucun calcul DAX ni contrôle de sécurité effectif.

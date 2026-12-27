@@ -1,0 +1,111 @@
+﻿Controle;Expression;Valeur
+Lignes nettoyées;[Volume étudié];10368
+Taille du calendrier;COUNTROWS('Calendrier');1461
+Lignes de scores;COUNTROWS('Revue');7776
+Surcoût 2022;CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2022);0.03415302840503653
+Contrôle annuel 2022;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2022);0.03415302840503653
+Surcoût 2023;CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2023);0.03337733651327419
+Contrôle annuel 2023;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2023);0.03337733651327419
+Surcoût 2024;CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2024);0.03279801134343705
+Contrôle annuel 2024;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2024);0.03279801134343705
+Surcoût 2025;CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025);0.033642293634914236
+Contrôle annuel 2025;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2025);0.033642293634914236
+Premier exercice, N-1 vide;CALCULATE(IF(ISBLANK([Référence N-1]),1,0), 'Calendrier'[Exercice] = 2022);1
+Année précédente;CALCULATE([Référence N-1], 'Calendrier'[Exercice] = 2025);0.03279801134343705
+Variation en points;CALCULATE([Évolution en points], 'Calendrier'[Exercice] = 2025);0.08442822914771844
+Douze mois glissants;CALCULATE([Sur douze mois], 'Calendrier'[Exercice] = 2025);0.033642293634914236
+Forge / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Forge"")";648
+Forge / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Forge"")";0.025301635414366225
+Forge / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Forge"")";92
+Presse / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"")";648
+Presse / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"")";0.02262425912874921
+Presse / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"")";75
+Usinage / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"")";648
+Usinage / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"")";0.06243001514137822
+Usinage / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"")";224
+Finition / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Finition"")";648
+Finition / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Finition"")";0.024611712360931674
+Finition / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Finition"")";75
+Brides / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"")";0.06208522885165112
+Roulements / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Roulements"")";0.062388377361074394
+Axes / Surcoût;"CALCULATE([Surcoût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Axes"")";0.0627434311662735
+2022 Tous Tous 20 / 10000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);104517.0
+Complément 2022 Tous Tous 20 / 10000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);18863438.0
+2022 Tous Tous 0 / 50000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);-50000.0
+Complément 2022 Tous Tous 0 / 50000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);19017955.0
+2022 Tous Tous 60 / 0;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);343551.0
+Complément 2022 Tous Tous 60 / 0;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);18624404.0
+2022 Usinage Brides 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";2290.2000000000007
+Complément 2022 Usinage Brides 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";1138916.8
+2022 Usinage Brides 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2022 Usinage Brides 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";1191207.0
+2022 Usinage Brides 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";36870.6
+Complément 2022 Usinage Brides 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";1104336.4
+2022 Presse Tous 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";12250.2
+Complément 2022 Presse Tous 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";4769891.8
+2022 Presse Tous 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2022 Presse Tous 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";4832142.0
+2022 Presse Tous 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";66750.6
+Complément 2022 Presse Tous 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";4715391.4
+2022 Tous Axes 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";24944.800000000003
+Complément 2022 Tous Axes 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";5867843.2
+2022 Tous Axes 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2022 Tous Axes 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";5942788.0
+2022 Tous Axes 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";104834.4
+Complément 2022 Tous Axes 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";5787953.6
+2024 Tous Tous 20 / 10000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);102920.2
+Complément 2024 Tous Tous 20 / 10000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);18780448.8
+2024 Tous Tous 0 / 50000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);-50000.0
+Complément 2024 Tous Tous 0 / 50000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);18933369.0
+2024 Tous Tous 60 / 0;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);338760.6
+Complément 2024 Tous Tous 60 / 0;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);18544608.4
+2024 Usinage Brides 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";1053.2000000000007
+Complément 2024 Usinage Brides 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";1145789.8
+2024 Usinage Brides 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2024 Usinage Brides 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";1196843.0
+2024 Usinage Brides 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";33159.6
+Complément 2024 Usinage Brides 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";1113683.4
+2024 Presse Tous 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";12069.0
+Complément 2024 Presse Tous 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";4673016.0
+2024 Presse Tous 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2024 Presse Tous 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";4735085.0
+2024 Presse Tous 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";66207.0
+Complément 2024 Presse Tous 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";4618878.0
+2024 Tous Axes 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";24908.0
+Complément 2024 Tous Axes 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";5922109.0
+2024 Tous Axes 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2024 Tous Axes 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";5997017.0
+2024 Tous Axes 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";104724.0
+Complément 2024 Tous Axes 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";5842293.0
+2025 Tous Tous 20 / 10000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);101568.4
+Complément 2025 Tous Tous 20 / 10000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000);18920116.6
+2025 Tous Tous 0 / 50000;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);-50000.0
+Complément 2025 Tous Tous 0 / 50000;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000);19071685.0
+2025 Tous Tous 60 / 0;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);334705.2
+Complément 2025 Tous Tous 60 / 0;CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0);18686979.8
+2025 Usinage Brides 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";1039.6000000000004
+Complément 2025 Usinage Brides 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";1092039.4
+2025 Usinage Brides 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2025 Usinage Brides 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";1143079.0
+2025 Usinage Brides 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";33118.8
+Complément 2025 Usinage Brides 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Usinage"", 'Categorie'[Famille] = ""Brides"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";1059960.2
+2025 Presse Tous 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";11090.400000000001
+Complément 2025 Presse Tous 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";4582891.6
+2025 Presse Tous 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2025 Presse Tous 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";4643982.0
+2025 Presse Tous 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";63271.2
+Complément 2025 Presse Tous 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Presse"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";4530710.8
+2025 Tous Axes 20 / 10000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";25254.0
+Complément 2025 Tous Axes 20 / 10000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 20, 'Hypothese'[Valeur] = 10000)";6032913.0
+2025 Tous Axes 0 / 50000;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";-50000.0
+Complément 2025 Tous Axes 0 / 50000;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 50000)";6108167.0
+2025 Tous Axes 60 / 0;"CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";105762.0
+Complément 2025 Tous Axes 60 / 0;"CALCULATE([Nouveau coût], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Axes"", 'Levier'[Valeur] = 60, 'Hypothese'[Valeur] = 0)";5952405.0
+Valeurs par défaut;CALCULATE([Gain du pilote], 'Calendrier'[Exercice] = 2025);101568.4
+Détections retenues;[Détections retenues];219.0
+Précision du modèle;[Précision du modèle];0.84230769
+Rappel du modèle;[Rappel du modèle];0.46995708
+Résultat du modèle Logistique;"CALCULATE([Détectés], 'Revue'[Methode] = ""Logistique"")";219.0
+Résultat du modèle Gradient;"CALCULATE([Détectés], 'Revue'[Methode] = ""Gradient"")";215.0
+Résultat du modèle Neurones;"CALCULATE([Détectés], 'Revue'[Methode] = ""Neurones"")";218.0
+Classement mensuel;[Revue mensuelle retenue];208

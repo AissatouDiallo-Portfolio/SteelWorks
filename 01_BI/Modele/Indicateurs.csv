@@ -1,0 +1,52 @@
+﻿Table;Groupe;Indicateur;Interprétation;Format;DAX
+Operations;01 Activité;Surcoût;Rapport pondéré. Différence entre coût réel et coût standard / Coût de référence au volume réalisé en €.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Reel])-SUM('Operations'[Standard]),SUM('Operations'[Standard]))
+Operations;01 Activité;Coût réel;Coût de fabrication en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Reel])
+Operations;01 Activité;Écart total;Différence entre coût réel et coût standard;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Reel])-SUM('Operations'[Standard])
+Operations;01 Activité;Lots au-delà de 8 %;Rapport pondéré. Dépassement du coût standard de plus de 8 %, 1 si oui, 0 sinon / Effectif de la cellule mensuelle.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Cible]),COUNTROWS('Operations'))
+Operations;01 Activité;Prix matière;Écart sur le prix matière en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Prix])
+Operations;01 Activité;Rendement matière;Écart de consommation matière en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Rendement])
+Operations;01 Activité;Main-d’œuvre;Écart global de main-d’œuvre en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[MainOeuvre])
+Operations;01 Activité;Coût unitaire;Rapport pondéré. Coût de fabrication en € / Pièces conformes.;"#,0.00 ""€"";-#,0.00 ""€"";0 ""€""";DIVIDE(SUM('Operations'[Reel]),SUM('Operations'[Unites]))
+Operations;02 Périmètre;Volume étudié;Effectif du périmètre visible.;#,0;COUNTROWS('Operations')
+Operations;02 Périmètre;Cas observés;Dépassement du coût standard de plus de 8 %.;#,0;SUM('Operations'[Cible])
+Operations;02 Périmètre;Fréquence des alertes;Cycles hors tolérance sur les 200 derniers contrôles machine.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Alertes]),200*[Volume étudié])
+Operations;02 Périmètre;Part de volume;Part du sous-groupe parmi les groupes visibles.;"0.00%;-0.00%;0.00%";DIVIDE([Volume étudié],CALCULATE([Volume étudié],ALLSELECTED('Entite'[Groupe])))
+Operations;02 Périmètre;Statut de la ligne;Uniquement pour une observation isolée.;;"IF(HASONEVALUE('Operations'[ID]),IF([Cas observés]=1,""Cas constaté"",""Sans incident""))"
+Operations;03 Évolution;Référence N-1;Même période un an plus tôt. Vide sans année unique ou sans historique.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([Surcoût],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+Operations;03 Évolution;Évolution en points;Variation du ratio principal en points.;"0.00 ""pt"";-0.00 ""pt"";0.00 ""pt""";IF(NOT ISBLANK([Référence N-1]) && NOT ISBLANK([Surcoût]),100*([Surcoût]-[Référence N-1]))
+Operations;03 Évolution;Cumul annuel;Ratio recalculé depuis janvier sur les totaux.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([Surcoût],'Calendrier'[Date]))
+Operations;03 Évolution;Sur douze mois;Ratio pondéré sur les douze derniers mois complets.;"0.00%;-0.00%;0.00%";VAR FinMois = MAX('Calendrier'[Date]) RETURN IF(FinMois>=DATE(2022,12,31),CALCULATE([Surcoût],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinMois,-12,MONTH)))
+Operations;03 Évolution;Moyenne des mois;Chaque mois observé pèse le même poids.;"0.00%;-0.00%;0.00%";AVERAGEX(VALUES('Calendrier'[Periode]),[Surcoût])
+Operations;03 Évolution;Rang de priorité;Les groupes à examiner en premier ont un rang proche de 1.;#,0;IF(ISINSCOPE('Entite'[Groupe]),RANKX(ALLSELECTED('Entite'[Groupe]),[Surcoût], , DESC,DENSE))
+Operations;04 Simulation;Valeur A;Réduction (%). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Levier'[Valeur],20)
+Operations;04 Simulation;Valeur B;Frais du pilote (€). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Hypothese'[Valeur],10000)
+Operations;04 Simulation;Rendement défavorable;Écarts matière positifs cumulés au niveau des lots.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Reprise])
+Operations;04 Simulation;Gain avant frais;Application de la réduction aux seuls écarts matière défavorables.;"#,0.00 ""€"";-#,0.00 ""€"";0 ""€""";[Rendement défavorable]*[Valeur A]*0.01
+Operations;04 Simulation;Gain du pilote;Montant récupérable après frais fixes du pilote, comptés une seule fois.;"#,0.00 ""€"";-#,0.00 ""€"";0 ""€""";IF([Volume étudié]>0,[Gain avant frais]-[Valeur B])
+Operations;04 Simulation;Nouveau coût;Coût de fabrication après action et frais.;"#,0.00 ""€"";-#,0.00 ""€"";0 ""€""";[Coût réel]-[Gain du pilote]
+Operations;04 Simulation;Seuil de réduction;Part des écarts défavorables nécessaire pour couvrir les frais.;"0.00%;-0.00%;0.00%";DIVIDE([Valeur B],[Rendement défavorable])
+Operations;04 Simulation;Solde des écarts;La réconciliation des trois effets donne zéro.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Écart total]-[Prix matière]-[Rendement matière]-[Main-d’œuvre]
+Revue;05 Revue;Population notée;Effectif de la méthode en 2025.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),COUNTROWS('Revue'))
+Revue;05 Revue;Cas positifs;Cas observés dans cet échantillon.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),SUM('Revue'[Incident]))
+Revue;05 Revue;Taille de file;Le plafond reste limité aux observations visibles.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),IF([Population notée]>0,MIN(260,[Population notée])))
+Revue;05 Revue;Cas trouvés;Tri local par probabilité décroissante puis ID croissant après filtrage.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),VAR NbPlaces = [Taille de file] RETURN IF(NbPlaces>0,SUMX(TOPN(NbPlaces,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident])))
+Revue;05 Revue;Précision;Rapport entre détections et contrôles.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Taille de file]))
+Revue;05 Revue;Rappel;Proportion de tous les cas réels détectés.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Cas positifs]))
+Revue;05 Revue;Fausses alertes;Contrôles qui ne révèlent aucun cas.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),[Taille de file]-[Cas trouvés])
+Revue;05 Revue;Brier;Erreur quadratique moyenne de probabilité. Une valeur basse est préférable.;0.0000;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),AVERAGEX('Revue',POWER('Revue'[Note]-'Revue'[Incident],2)))
+Revue;05 Revue;Population retenue;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Population notée],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections retenues;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Cas trouvés],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision du modèle;Méthode retenue sur la précision moyenne de validation. Logistique.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel du modèle;Méthode retenue sur la précision moyenne de validation. Logistique.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Taille retenue;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Taille de file],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Effectif test;Comparaison des méthodes sur la cible principale. Population notée.;#,0;"CALCULATE([Population notée],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Revues;Comparaison des méthodes sur la cible principale. Taille de file.;#,0;"CALCULATE([Taille de file],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détectés;Comparaison des méthodes sur la cible principale. Cas trouvés.;#,0;"CALCULATE([Cas trouvés],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Erreur Brier;Comparaison des méthodes sur la cible principale. Brier.;0.0000;"CALCULATE([Brier],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision par méthode;Comparaison des méthodes sur la cible principale. Précision.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel par méthode;Comparaison des méthodes sur la cible principale. Rappel.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections mensuelles;Sélection indépendante de 22 observations au maximum par mois, reclassées dans le périmètre.;#,0;"IF(HASONEVALUE('Revue'[Methode]),
+   CALCULATE(SUMX(VALUES('Calendrier'[Periode]),
+       CALCULATE(SUMX(TOPN(22,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident]))
+   ),'Revue'[Objet]=""Principal""))"
+Revue;05 Revue;Revue mensuelle retenue;Détections mensuelles de la méthode choisie sur la validation.;#,0;"CALCULATE([Détections mensuelles],'Revue'[Methode]=""Logistique"")"

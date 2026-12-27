@@ -1,0 +1,18 @@
+﻿Champ,Description
+ID,Identifiant unique après dédoublonnage
+Mois,Mois de référence au format AAAA-MM
+Groupe,"Atelier · Forge, Presse, Usinage, Finition"
+Famille,"Produit · Brides, Roulements, Axes"
+Alertes,Cycles hors tolérance sur les 200 derniers contrôles machine
+Cible,"Dépassement du coût standard de plus de 8 %, 1 si oui, 0 sinon"
+Nombre,Effectif de la cellule mensuelle
+Anciennete,Âge machine en années
+Complexite,Niveau de difficulté de 1 à 5
+PrixIndice,Indice matière base 100
+Unites,Pièces conformes
+Standard,Coût de référence au volume réalisé en €
+Prix,Écart sur le prix matière en €
+Rendement,Écart de consommation matière en €
+MainOeuvre,Écart global de main-d’œuvre en €
+Reel,Coût de fabrication en €
+Reprise,Part positive de l’écart matière par lot en €

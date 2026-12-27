@@ -1,0 +1,8 @@
+Aissatou Diallo / SteelWorks / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+SteelWorks 7 6 4
+measures 48
+refs [('Operations', 'Calendrier'), ('Operations', 'Entite'), ('Operations', 'Categorie'), ('Revue', 'Calendrier'), ('Revue', 'Entite'), ('Revue', 'Categorie')]
+[('Lecture_Forge', 1), ('Lecture_Presse', 1), ('Lecture_Usinage', 1), ('Lecture_Finition', 1)]
+TMDL ok 7 48

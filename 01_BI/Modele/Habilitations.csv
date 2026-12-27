@@ -1,0 +1,5 @@
+﻿Rôle;Droit modèle;Table;Condition
+Lecture_Forge;read;Entite;"'Entite'[Groupe] = ""Forge"""
+Lecture_Presse;read;Entite;"'Entite'[Groupe] = ""Presse"""
+Lecture_Usinage;read;Entite;"'Entite'[Groupe] = ""Usinage"""
+Lecture_Finition;read;Entite;"'Entite'[Groupe] = ""Finition"""
